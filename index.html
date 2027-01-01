@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bill Desk</title>
+  <meta name="description" content="A small demo: one site's agent asks another site's agent to check a builder's bill before it is paid.">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>Bill Desk</h1>
+  <p>Three builders want paying. This site cannot check sums, so its agent asks the agent of another site, <a id="checker-link" href="https://pejuponraj-prog.github.io/does-it-add-up/">Does It Add Up</a>.</p>
+  <p class="demo">This is a demo by Ponraj Asirwadam Paulraj, who also made Does It Add Up. The builders and bills are made up, and nothing is paid here.</p>
+</header>
+<main>
+  <section aria-labelledby="bills-heading">
+    <h2 id="bills-heading">Bills waiting</h2>
+    <div id="bills"></div>
+  </section>
+  <section aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask the desk</h2>
+    <p>Try “Can I pay bill WX-02?”. The desk's agent hands the bill's lines to the agent of Does It Add Up, and tells you what it found. Watch both in the list beside the chat.</p>
+    <p class="help">Your messages go to the AI provider you choose in the settings below. The other site's agent runs in your browser, on the same provider and key. With OpenRouter it uses free models, whose providers may keep what you send.</p>
+    <p id="assistant-status" role="status">Connecting the assistant.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+<footer><p>Open source, Apache License 2.0. The runtime is by Cognizant.</p></footer>
+</body>
+</html>
